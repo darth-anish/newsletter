@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: newsletter-email-delivery
+    networks:
+      - newsletter-network
+    env_file:
+      - .localenv
+
+networks:
+  newsletter-network:
+    external: true #uses existing network
